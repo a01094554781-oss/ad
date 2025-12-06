@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="한글과자 - 우리 말이 맛있다! Hangeul Kwaja - Taste the Korean Alphabet">
+    <title>한글과자 | Hangeul Kwaja</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* [변수 설정] */
+        :root {
+            --primary-purple: #7B4EBF;
+            --secondary-purple: #9B6DD6;
+            --bright-yellow: #FFD500;
+            --hover-yellow: #FFC000;
+            --light-green: #A8D5BA;
+            --soft-beige: #F5EFE6;
+            --cookie-brown: #D4A373;
+            --cookie-dark: #C28E5D;
+            --text-dark: #2C2416;
+            --white: #FFFFFF;
+        }
+        
+        /* [기본 리셋] */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans KR', sans-serif; /* 영문 폰트 Poppins 추가 */
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background-color: var(--soft-beige);
+        }
+        
+        /* [유틸리티] */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        section { padding: 6rem 0; }
+
+        /* [네비게이션] */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 1rem 0; z-index: 1000;
+            transition: all 0.4s ease; background: rgba(255, 255, 255, 0.9);
+        }
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 0.8rem 0;
+        }
+        nav .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+        nav .logo {
+            font-family: 'Black Han Sans', sans-serif; font-size: 1.8rem;
+            color: var(--primary-purple); text-decoration: none; letter-spacing: -1px;
+        }
+        
+        /* 메뉴 & 언어 스위치 그룹 */
+        .nav-right { display: flex; align-items: center; gap: 2rem; }
+        
+        nav .menu { list-style: none; display: flex; gap: 2rem; }
+        nav .menu a {
+            text-decoration: none; color: var(--text-dark); font-weight: 700; font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+        nav .menu a:hover { color: var(--primary-purple); }
+
+        /* 언어 스위치 버튼 스타일 */
+        .lang-switch {
+            display: flex; gap: 5px; background: #eee; padding: 4px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 700; cursor: pointer;
+        }
+        .lang-btn {
+            padding: 4px 12px; border-radius: 15px; border: none; background: transparent; color: #888; cursor: pointer; transition: all 0.3s;
+        }
+        .lang-btn.active { background: var(--primary-purple); color: var(--white); box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+
+        .mobile-toggle { display: none; font-size: 1.8rem; background: none; border: none; color: var(--primary-purple); cursor: pointer; }
+
+        /* [히어로 섹션] */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--secondary-purple) 100%);
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            position: relative; overflow: hidden; padding-top: 80px;
+        }
+        .hero-bg-text {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-10deg);
+            font-family: 'Black Han Sans', sans-serif; font-size: 15rem; color: rgba(255, 255, 255, 0.07);
+            white-space: nowrap; pointer-events: none; animation: floatText 30s linear infinite alternate;
+        }
+        @keyframes floatText { 0% { transform: translate(-55%, -50%) rotate(-10deg); } 100% { transform: translate(-45%, -50%) rotate(-10deg); } }
+        
+        .hero-content { z-index: 2; animation: slideUp 1s ease-out; }
+        .hero h1 {
+            font-family: 'Black Han Sans', sans-serif; font-size: clamp(3.5rem, 8vw, 6rem);
+            color: var(--white); margin-bottom: 1rem; line-height: 1.1;
+        }
+        .hero .subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem); color: var(--bright-yellow); font-weight: 700; margin-bottom: 2rem;
+        }
+        
+        .hero-chars { display: flex; justify-content: center; gap: 1.5rem; margin: 2.5rem 0; }
+        .hero-chars span {
+            font-family: 'Black Han Sans', sans-serif; font-size: 3.5rem; color: var(--white);
+            background: rgba(255,255,255,0.2); width: 80px; height: 80px; display: flex; align-items: center; justify-content: center;
+            border-radius: 20px; animation: bounceChar 2s infinite ease-in-out; backdrop-filter: blur(5px);
+        }
+        .hero-chars span:nth-child(even) { animation-delay: 0.2s; background: var(--bright-yellow); color: var(--primary-purple); }
+        .hero-chars span:nth-child(3) { animation-delay: 0.4s; } 
+        .hero-chars span:nth-child(5) { animation-delay: 0.6s; }
+        @keyframes bounceChar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px) rotate(5deg); } }
+
+        .btn-main {
+            display: inline-block; padding: 1.2rem 3.5rem; background: var(--bright-yellow); color: var(--text-dark);
+            font-size: 1.3rem; font-weight: 800; text-decoration: none; border-radius: 50px;
+            box-shadow: 0 8px 25px rgba(255, 213, 0, 0.4); transition: all 0.3s;
+        }
+        .btn-main:hover { transform: translateY(-5px); background: var(--hover-yellow); }
+
+        /* [섹션 공통] */
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: 'Black Han Sans', sans-serif; font-size: 3rem; color: var(--primary-purple); margin-bottom: 1rem; }
+        .section-header p { font-size: 1.2rem; color: #666; }
+
+        /* [특징 & 게임 & 리뷰 카드] */
+        .features { background: var(--white); border-radius: 50px 50px 0 0; margin-top: -50px; position: relative; z-index: 10; }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        
+        .card { background: var(--soft-beige); padding: 2.5rem; border-radius: 30px; text-align: center; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .card-icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+        .card h3 { color: var(--text-dark); font-size: 1.5rem; margin-bottom: 1rem; font-weight: 800; }
+        
+        /* [갤러리] */
+        .gallery { background: var(--soft-beige); }
+        .cookie-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2rem; }
+        .cookie-item {
+            aspect-ratio: 1; background: var(--cookie-brown); border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Black Han Sans', sans-serif; font-size: 5rem; color: rgba(0,0,0,0.15);
+            background-image: radial-gradient(var(--cookie-dark) 15%, transparent 16%);
+            background-size: 20px 20px; border: 4px solid #C28E5D; transition: all 0.3s; cursor: pointer;
+        }
+        .cookie-item:hover { transform: rotate(10deg) scale(1.1); background-color: var(--primary-purple); color: var(--bright-yellow); background-image: none; border-color: var(--primary-purple); }
+
+        /* [게임 섹션 특화] */
+        .games { background: var(--primary-purple); color: var(--white); }
+        .games h2 { color: var(--bright-yellow); }
+        .games p { color: rgba(255,255,255,0.8); }
+        .games .card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.2); color: var(--white); }
+        .games .card h3 { color: var(--white); }
+        .games .card:hover { background: var(--white); }
+        .games .card:hover h3, .games .card:hover p { color: var(--text-dark); }
+
+        /* [리뷰 섹션] */
+        .reviews { background: var(--white); }
+        .reviews .card { background: #f9f9f9; text-align: left; }
+        .stars { color: var(--bright-yellow); margin-bottom: 0.5rem; }
+        .reviewer { font-weight: 700; margin-top: 1rem; color: var(--primary-purple); font-size: 0.9rem; }
+
+        /* [CTA 섹션] */
+        .cta-section { background: linear-gradient(135deg, var(--bright-yellow) 0%, #FFB700 100%); padding: 5rem 2rem; text-align: center; }
+        .cta-box { background: var(--white); padding: 3rem; border-radius: 30px; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        .btn-purple { background: var(--primary-purple); color: var(--white); padding: 1rem 3rem; border-radius: 50px; text-decoration: none; font-weight: 700; display: inline-block; transition: background 0.3s; }
+        .btn-purple:hover { background: #603896; }
+
+        /* [푸터] */
+        footer { background: var(--text-dark); color: #aaa; padding: 4rem 0; text-align: center; }
+        .footer-logo { font-family: 'Black Han Sans'; font-size: 2rem; color: var(--white); display: block; margin-bottom: 1rem; }
+        
+        /* [모바일] */
+        @media (max-width: 768px) {
+            .mobile-toggle { display: block; }
+            .nav-right { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); flex-direction: column; padding: 2rem; gap: 1.5rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+            .nav-right.active { display: flex; }
+            .nav-right .menu { flex-direction: column; gap: 1rem; text-align: center; width: 100%; }
+            .hero-bg-text { font-size: 8rem; }
+            .hero-chars span { width: 50px; height: 50px; font-size: 2rem; }
+            .section-header h2 { font-size: 2.2rem; }
+        }
+        
+        .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-inner">
+            <a href="#" class="logo" data-i18n="logo">한글과자</a>
+            
+            <div class="nav-right" id="nav-menu">
+                <ul class="menu">
+                    <li><a href="#features" data-i18n="menu_features">특징</a></li>
+                    <li><a href="#gallery" data-i18n="menu_products">제품</a></li>
+                    <li><a href="#games" data-i18n="menu_games">게임</a></li>
+                    <li><a href="#reviews" data-i18n="menu_reviews">리뷰</a></li>
+                </ul>
+                
+                <div class="lang-switch">
+                    <button class="lang-btn active" onclick="setLanguage('ko')">KR</button>
+                    <button class="lang-btn" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+
+            <button class="mobile-toggle" aria-label="메뉴 열기">☰</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-bg-text">ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ</div>
+        <div class="hero-content container">
+            <p class="subtitle" data-i18n="hero_sub">우리 말이 맛있다!</p>
+            <h1 data-i18n="hero_title">한글과자</h1>
+            
+            <div class="hero-chars">
+                <span>ㄱ</span><span>ㄴ</span><span>ㄷ</span><span>ㄹ</span><span>ㅁ</span>
+            </div>
+            
+            <p style="color: rgba(255,255,255,0.9); font-size: 1.2rem; margin-bottom: 2.5rem; line-height: 1.8;" data-i18n="hero_desc">
+                맛있는 과자로 한글을 배워요.<br>아이들에게는 재미를, 외국인에게는 한국의 맛을!
+            </p>
+            
+            <a href="https://hangeulkwaja.com" target="_blank" class="btn-main" data-i18n="hero_btn">지금 구매하기 🍪</a>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-i18n="feat_title">한글과자의 특별함</h2>
+                <p data-i18n="feat_sub">먹는 즐거움과 배우는 기쁨을 동시에 느낄 수 있어요</p>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="card fade-up">
+                    <span class="card-icon">🔤</span>
+                    <h3 data-i18n="feat1_title">자음 모양 그대로</h3>
+                    <p data-i18n="feat1_desc">ㄱ부터 ㅎ까지, 한글 자음 모양을 그대로 구워냈어요. 단어를 만들며 창의력을 키워보세요.</p>
+                </div>
+                <div class="card fade-up">
+                    <span class="card-icon">😋</span>
+                    <h3 data-i18n="feat2_title">건강하고 맛있는</h3>
+                    <p data-i18n="feat2_desc">우리 쌀과 좋은 재료로 만들어 아이들도 안심하고 먹을 수 있는 건강 간식입니다.</p>
+                </div>
+                <div class="card fade-up">
+                    <span class="card-icon">🎁</span>
+                    <h3 data-i18n="feat3_title">특별한 선물</h3>
+                    <p data-i18n="feat3_desc">외국인 친구나 조카들에게 줄 수 있는 가장 한국적이고 센스 있는 선물이 됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-i18n="gallery_title">맛있는 한글 조각들</h2>
+                <p data-i18n="gallery_sub">마우스를 올려보세요! 글자가 톡톡 튀어오릅니다.</p>
+            </div>
+            <div class="cookie-grid">
+                <div class="cookie-item fade-up">ㄱ</div>
+                <div class="cookie-item fade-up">ㄴ</div>
+                <div class="cookie-item fade-up">ㄷ</div>
+                <div class="cookie-item fade-up">ㄹ</div>
+                <div class="cookie-item fade-up">ㅁ</div>
+                <div class="cookie-item fade-up">ㅂ</div>
+                <div class="cookie-item fade-up">ㅅ</div>
+                <div class="cookie-item fade-up">ㅇ</div>
+                <div class="cookie-item fade-up">ㅈ</div>
+                <div class="cookie-item fade-up">ㅊ</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="games" class="games">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-i18n="game_title">놀이가 되는 과자</h2>
+                <p data-i18n="game_sub">가족, 친구들과 함께 한글 게임을 즐겨보세요!</p>
+            </div>
+            <div class="feature-grid">
+                <div class="card fade-up">
+                    <h3 data-i18n="game1_title">🎴 자모자모 게임</h3>
+                    <p data-i18n="game1_desc">자음 과자로 단어를 가장 먼저 만드는 사람이 승리! 순발력과 어휘력이 쑥쑥.</p>
+                </div>
+                <div class="card fade-up">
+                    <h3 data-i18n="game2_title">🎨 상상력 드로잉</h3>
+                    <p data-i18n="game2_desc">과자 모양을 보고 연상되는 그림을 그려보세요. 아이들의 상상력을 자극합니다.</p>
+                </div>
+                <div class="card fade-up">
+                    <h3 data-i18n="game3_title">📝 초성 퀴즈</h3>
+                    <p data-i18n="game3_desc">과자를 나열해 초성 퀴즈를 내보세요. 파티 게임으로도 제격입니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <div class="section-header fade-up">
+                <h2 data-i18n="review_title">생생한 후기</h2>
+                <p data-i18n="review_sub">한글과자를 만난 분들의 이야기</p>
+            </div>
+            <div class="feature-grid">
+                <div class="card fade-up">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p data-i18n="review1_text">"조카에게 선물했는데 과자로 이름 만들기 하면서 너무 좋아하네요. 맛도 고소해서 어른들도 좋아해요!"</p>
+                    <div class="reviewer" data-i18n="review1_name">김*영 님</div>
+                </div>
+                <div class="card fade-up">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p data-i18n="review2_text">"외국인 친구에게 줬는데 Meaningful한 선물이라며 감동받았어요. 패키지도 예뻐서 선물용으로 딱입니다."</p>
+                    <div class="reviewer" data-i18n="review2_name">Lee S. 님</div>
+                </div>
+                <div class="card fade-up">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p data-i18n="review3_text">"아이 한글 공부할 때 간식으로 주니까 학습 효과가 두 배네요. 다 먹으면 또 주문할게요."</p>
+                    <div class="reviewer" data-i18n="review3_name">박*진 님</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box fade-up">
+                <h2 data-i18n="cta_title">오늘 간식은 한글과자 어때요?</h2>
+                <p data-i18n="cta_desc">지금 주문하면 재미있는 맛, 맛있는 한글이 집으로 찾아갑니다.</p>
+                <a href="https://hangeulkwaja.com" target="_blank" class="btn-purple" data-i18n="cta_btn">공식 쇼핑몰 바로가기 🛒</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <span class="footer-logo" data-i18n="logo">한글과자</span>
+            <div class="sns-links">
+                <a href="#" style="color:white; margin:0 10px; font-size:1.5rem; text-decoration:none;">📷</a>
+                <a href="#" style="color:white; margin:0 10px; font-size:1.5rem; text-decoration:none;">📘</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem;" data-i18n="footer_info">
+                상호명: 한글과자 | 대표: 홍길동 | 사업자등록번호: 000-00-00000<br>
+                주소: 서울특별시 한글로 123
+            </p>
+            <p style="margin-top: 1rem; font-size: 0.8rem; color: #777;">
+                &copy; 2024 Hangeul Kwaja. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 번역 데이터베이스
+        const translations = {
+            logo: { ko: "한글과자", en: "Hangeul Kwaja" },
+            
+            // 메뉴
+            menu_features: { ko: "특징", en: "Features" },
+            menu_products: { ko: "제품", en: "Products" },
+            menu_games: { ko: "게임", en: "Games" },
+            menu_reviews: { ko: "리뷰", en: "Reviews" },
+            
+            // 히어로 섹션
+            hero_sub: { ko: "우리 말이 맛있다!", en: "Taste the Korean Alphabet!" },
+            hero_title: { ko: "한글과자", en: "Hangeul Kwaja" },
+            hero_desc: { 
+                ko: "맛있는 과자로 한글을 배워요.<br>아이들에게는 재미를, 외국인에게는 한국의 맛을!", 
+                en: "Learn Hangeul with delicious cookies.<br>Fun for kids, and a taste of Korea for everyone!" 
+            },
+            hero_btn: { ko: "지금 구매하기 🍪", en: "Buy Now 🍪" },
+            
+            // 특징 섹션
+            feat_title: { ko: "한글과자의 특별함", en: "Why Hangeul Kwaja?" },
+            feat_sub: { ko: "먹는 즐거움과 배우는 기쁨을 동시에 느낄 수 있어요", en: "Experience the joy of eating and learning together." },
+            
+            feat1_title: { ko: "자음 모양 그대로", en: "Authentic Shapes" },
+            feat1_desc: { ko: "ㄱ부터 ㅎ까지, 한글 자음 모양을 그대로 구워냈어요.", en: "Baked in the exact shapes of Korean consonants from ㄱ to ㅎ." },
+            
+            feat2_title: { ko: "건강하고 맛있는", en: "Healthy & Tasty" },
+            feat2_desc: { ko: "우리 쌀과 좋은 재료로 만들어 아이들도 안심할 수 있습니다.", en: "Made with Korean rice and premium ingredients. Safe for kids." },
+            
+            feat3_title: { ko: "특별한 선물", en: "Perfect Gift" },
+            feat3_desc: { ko: "외국인 친구나 조카들에게 주는 가장 한국적인 선물.", en: "The most unique Korean gift for your foreign friends or family." },
+
+            // 갤러리
+            gallery_title: { ko: "맛있는 한글 조각들", en: "Delicious Letters" },
+            gallery_sub: { ko: "마우스를 올려보세요! 글자가 톡톡 튀어오릅니다.", en: "Hover over the cookies! See them pop." },
+
+            // 게임
+            game_title: { ko: "놀이가 되는 과자", en: "Edible Games" },
+            game_sub: { ko: "가족, 친구들과 함께 한글 게임을 즐겨보세요!", en: "Enjoy Hangeul games with family and friends!" },
+            game1_title: { ko: "🎴 자모자모 게임", en: "🎴 Word Builder" },
+            game1_desc: { ko: "과자로 단어를 가장 먼저 만드는 사람이 승리!", en: "Be the first to build a word with cookies!" },
+            game2_title: { ko: "🎨 상상력 드로잉", en: "🎨 Imagination Draw" },
+            game2_desc: { ko: "과자 모양을 보고 연상되는 그림을 그려보세요.", en: "Draw pictures inspired by the cookie shapes." },
+            game3_title: { ko: "📝 초성 퀴즈", en: "📝 Initial Quiz" },
+            game3_desc: { ko: "과자를 나열해 초성 퀴즈를 내보세요.", en: "Make a quiz using just the initial consonants." },
+
+            // 리뷰
+            review_title: { ko: "생생한 후기", en: "Customer Reviews" },
+            review_sub: { ko: "한글과자를 만난 분들의 이야기", en: "Stories from our happy customers" },
+            review1_text: { ko: '"조카에게 선물했는데 이름 만들기 하면서 너무 좋아해요!"', en: '"My nephew loves making his name with these cookies!"' },
+            review1_name: { ko: "김*영 님", en: "Kim Y." },
+            review2_text: { ko: '"외국인 친구에게 줬는데 Meaningful한 선물이라며 감동받았어요."', en: '"Gave this to a foreign friend, and they were touched by the meaning."' },
+            review2_name: { ko: "Lee S. 님", en: "Lee S." },
+            review3_text: { ko: '"아이 한글 공부할 때 간식으로 주니까 학습 효과가 두 배네요."', en: '"Great for teaching my kid Hangeul while snacking."' },
+            review3_name: { ko: "박*진 님", en: "Park J." },
+
+            // CTA & Footer
+            cta_title: { ko: "오늘 간식은 한글과자 어때요?", en: "Ready to Taste Korean?" },
+            cta_desc: { ko: "지금 주문하면 재미있는 맛, 맛있는 한글이 찾아갑니다.", en: "Order now and bring the fun of Hangeul to your home." },
+            cta_btn: { ko: "공식 쇼핑몰 바로가기 🛒", en: "Visit Official Store 🛒" },
+            footer_info: { 
+                ko: "상호명: 한글과자 | 대표: 홍길동 | 사업자등록번호: 000-00-00000<br>주소: 서울특별시 한글로 123", 
+                en: "Company: Hangeul Kwaja | CEO: Gildong Hong<br>Address: 123 Hangeul-ro, Seoul, Korea" 
+            }
+        };
+
+        // 2. 언어 변경 함수
+        function setLanguage(lang) {
+            // 버튼 활성화 상태 변경
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active'); // 클릭된 버튼 활성화
+
+            // 텍스트 변경 로직
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[key] && translations[key][lang]) {
+                    el.innerHTML = translations[key][lang];
+                }
+            });
+        }
+
+        // 3. 기존 UI 스크립트 (모바일 메뉴 등)
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navRight = document.querySelector('.nav-right');
+        
+        mobileToggle.addEventListener('click', () => {
+            navRight.classList.toggle('active');
+            mobileToggle.textContent = navRight.classList.contains('active') ? '✕' : '☰';
+        });
+
+        document.querySelectorAll('.menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navRight.classList.remove('active');
+                mobileToggle.textContent = '☰';
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
+        });
+
+        // 스크롤 애니메이션
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
